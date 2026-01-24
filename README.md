@@ -120,5 +120,5 @@ This project was intentionally kept simple and clean to emphasize fundamentals, 
 
 ## 📸 Application Preview
 
-![Task Tracker Preview](screenshots/tasks.png)
+![Task Tracker Preview](screenshots/ruby.png)
 
