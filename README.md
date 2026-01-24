@@ -115,3 +115,10 @@ The application includes seeded sample tasks to allow immediate testing and demo
 
 
 This project was intentionally kept simple and clean to emphasize fundamentals, readability, and best practices rather than unnecessary complexity.
+
+
+
+## 📸 Application Preview
+
+![Task Tracker Preview](screenshots/tasks.png)
+
