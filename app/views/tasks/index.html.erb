@@ -1,0 +1,45 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Tasks</h1>
+
+  <div class="btn-group">
+    <%= link_to "All", tasks_path, class: "btn btn-sm #{params[:status].blank? ? 'btn-dark' : 'btn-outline-dark'}" %>
+    <%= link_to "Todo", tasks_path(status: "todo"), class: "btn btn-sm #{params[:status] == 'todo' ? 'btn-dark' : 'btn-outline-dark'}" %>
+    <%= link_to "Doing", tasks_path(status: "doing"), class: "btn btn-sm #{params[:status] == 'doing' ? 'btn-dark' : 'btn-outline-dark'}" %>
+    <%= link_to "Done", tasks_path(status: "done"), class: "btn btn-sm #{params[:status] == 'done' ? 'btn-dark' : 'btn-outline-dark'}" %>
+  </div>
+</div>
+
+<div class="row g-3">
+  <% @tasks.each do |task| %>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h2 class="h5 mb-2"><%= task.title %></h2>
+
+            <% badge_class =
+              case task.status
+              when "todo" then "bg-secondary"
+              when "doing" then "bg-warning text-dark"
+              when "done" then "bg-success"
+              else "bg-info"
+              end
+            %>
+
+            <span class="badge <%= badge_class %>"><%= task.status %></span>
+          </div>
+
+          <p class="text-muted mb-3"><%= task.description %></p>
+
+          <div class="d-flex gap-2">
+            <%= link_to "View", task_path(task), class: "btn btn-sm btn-outline-primary" %>
+            <%= link_to "Edit", edit_task_path(task), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to "Delete", task_path(task), method: :delete,
+                  data: { turbo_confirm: "Are you sure?" },
+                  class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

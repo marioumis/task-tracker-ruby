@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TaskTracker</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+</head>
+
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <%= link_to "Task Tracker", root_path, class: "navbar-brand" %>
+      <div class="ms-auto">
+        <%= link_to "New Task", new_task_path, class: "btn btn-outline-light btn-sm" %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <% if notice %>
+      <div class="alert alert-success"><%= notice %></div>
+    <% end %>
+
+    <% if alert %>
+      <div class="alert alert-danger"><%= alert %></div>
+    <% end %>
+
+    <%= yield %>
+  </main>
+</body>
+
+</html>
